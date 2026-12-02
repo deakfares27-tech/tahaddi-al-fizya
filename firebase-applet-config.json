@@ -1,0 +1,12 @@
+{
+  "projectId": "quiz-bat",
+  "appId": "1:385737750823:web:24d13d934179325d401102",
+  "apiKey": "AIzaSyAXdePjOgju1MJp6QKqezYURT_5B4BalgY",
+  "authDomain": "quiz-bat.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "quiz-bat.firebasestorage.app",
+  "messagingSenderId": "385737750823",
+  "measurementId": "G-PSW90GHT6Q",
+  "oAuthClientId": "",
+  "recaptchaSiteKey": ""
+}

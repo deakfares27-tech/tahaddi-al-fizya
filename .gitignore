@@ -1,0 +1,53 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.*
+!.env.example
+.vapid-keys.json
+.answer-seal.secret
+firebase-service-account.json
+quiz-bat-service-account.json
+*service-account*.json
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Android / Gradle build outputs
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+
+# Netlify local link state
+.netlify
+uploads/
+
+# Windows desktop build outputs
+dist-server/
+release-windows/
+
+# Duplicate legacy APK and local IDE metadata
+download-site/*.apk
+.antigravity/
+.aistudio/
+
+

@@ -1,0 +1,1453 @@
+{
+  "entities": {
+    "OnlineExamAttempt": {
+      "title": "OnlineExamAttempt",
+      "description": "Server-timestamped start record of a student's online exam attempt, used to enforce the exam deadline server-side. Immutable once created.",
+      "type": "object",
+      "properties": {
+        "attemptId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "examId": { "type": "string", "maxLength": 64 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "durationMinutes": { "type": "number", "minimum": 1, "maximum": 240 },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "attemptId",
+        "uid",
+        "email",
+        "examId",
+        "fullName",
+        "className",
+        "durationMinutes",
+        "startedAt",
+        "updatedAt"
+      ]
+    },
+    "ApprovedTeacher": {
+      "title": "ApprovedTeacher",
+      "description": "Allowlisted supervisor/teacher granted host permissions for live sessions, exams, and student communications.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "approvedBy": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "approvedBy", "createdAt", "updatedAt"]
+    },
+    "UserClassGroup": {
+      "title": "UserClassGroup",
+      "description": "A middle school class group owned by a supervisor/teacher containing students.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Class display name (e.g. 1م1, 3م2)",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "level": {
+          "type": "string",
+          "enum": ["1am", "2am", "3am", "4am"],
+          "description": "Middle school grade level"
+        },
+        "students": {
+          "type": "array",
+          "description": "Bounded list of students in the class (max 120)"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the supervisor owning this class",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated"
+        }
+      },
+      "required": ["name", "level", "students", "ownerId", "updatedAt"]
+    },
+    "UserQuestion": {
+      "title": "UserQuestion",
+      "description": "An interactive physics question (MCQ, true/false, matching, drag-fill, drag-word, classify, ordering, find-error) saved in a supervisor's bank.",
+      "type": "object",
+      "properties": {
+        "questionId": {
+          "type": "number",
+          "description": "Numeric question identifier"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["mcq", "true_false", "matching", "drag_fill", "drag_word", "classify", "ordering", "find_error"],
+          "description": "Interactive question format"
+        },
+        "question": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500
+        },
+        "options": {
+          "type": "array",
+          "description": "Answer choices (max 6)"
+        },
+        "correctAnswer": {
+          "type": "number",
+          "description": "Index 0..5 of the correct option"
+        },
+        "pairs": {
+          "type": "array",
+          "description": "Matching pairs [{left, right}] (max 6)"
+        },
+        "fillTemplate": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Sentence template with ___ blanks for drag_fill"
+        },
+        "correctTokens": {
+          "type": "array",
+          "description": "Correct draggable tokens (max 10)"
+        },
+        "distractorTokens": {
+          "type": "array",
+          "description": "Distractor draggable tokens (max 10)"
+        },
+        "ordered": {
+          "type": "boolean",
+          "description": "Whether drag_word requires exact order"
+        },
+        "ltrTokens": {
+          "type": "boolean",
+          "description": "Whether tokens are chemical formulas/letters displayed LTR"
+        },
+        "categories": {
+          "type": "array",
+          "description": "Category box names for classify questions (2..4)"
+        },
+        "classifyItems": {
+          "type": "array",
+          "description": "Items to classify [{text, categoryIndex}] (max 12)"
+        },
+        "orderItems": {
+          "type": "array",
+          "description": "Ordered sequence of steps or physical values for ordering questions (2..8)"
+        },
+        "orderDirectionLabel": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional direction hint for ordering questions"
+        },
+        "errorSegments": {
+          "type": "array",
+          "description": "Clickable parts of statement or equation for find_error (2..12)"
+        },
+        "errorIndex": {
+          "type": "number",
+          "description": "Index 0..11 of the erroneous segment in errorSegments"
+        },
+        "correctionOptions": {
+          "type": "array",
+          "description": "Candidate fixes for the erroneous segment (2..4)"
+        },
+        "correctCorrectionIndex": {
+          "type": "number",
+          "description": "Index 0..3 of the right correction option"
+        },
+        "level": {
+          "type": "string",
+          "enum": ["1am", "2am", "3am", "4am"]
+        },
+        "topic": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["questionId", "question", "options", "correctAnswer", "level", "ownerId", "updatedAt"]
+    },
+    "LiveSession": {
+      "title": "LiveSession",
+      "description": "A synchronized live classroom quiz session joined via QR code or room code.",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "supervisorId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "supervisorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "level": {
+          "type": "string",
+          "enum": ["1am", "2am", "3am", "4am"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["waiting", "countdown", "active", "finished"]
+        },
+        "gameMode": {
+          "type": "string",
+          "enum": [
+            "classic",
+            "teams",
+            "class_battle",
+            "survival",
+            "tug_of_war",
+            "rocket_race",
+            "balance_scale",
+            "rowing_race",
+            "tower_builder",
+            "circuit_rush",
+            "mountain_climb",
+            "penalty_shootout",
+            "pass_torch",
+            "millionaire",
+            "surprise_wheel",
+            "equation_balance",
+            "knockout_wheel"
+          ],
+          "description": "Live competition mode including classic, teams, class_battle, survival, 8 two-team visual arenas, pass_torch, millionaire, surprise_wheel, equation_balance, and knockout_wheel"
+        },
+        "battleClasses": {
+          "type": "array",
+          "description": "Supervisor-named competing classes for class_battle mode (2..10 items with id and name)"
+        },
+        "knockoutQuestionsPerDuel": {
+          "type": "number",
+          "description": "Questions per head-to-head duel round in knockout_wheel tournament mode (2..10)"
+        },
+        "teamAssignment": {
+          "type": "string",
+          "enum": ["auto", "by_class"],
+          "description": "How students are distributed into teams in teams and tug_of_war modes"
+        },
+        "teamCount": {
+          "type": "number",
+          "description": "Number of auto-assigned physics teams (2..4)"
+        },
+        "tugMatchMode": {
+          "type": "string",
+          "enum": ["open", "gender_battle"],
+          "description": "Tug of war mode: open (free two teams) or gender_battle (boys team vs girls team)"
+        },
+        "tugTeamAName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Supervisor-chosen name for Team 1 in tug_of_war mode"
+        },
+        "tugTeamBName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Supervisor-chosen name for Team 2 in tug_of_war mode"
+        },
+        "maxLives": {
+          "type": "number",
+          "description": "Initial number of hearts per student in survival mode (1..5)"
+        },
+        "torchDurationSeconds": {
+          "type": "number",
+          "description": "Total fuse duration in seconds for pass_torch mode (30..300)"
+        },
+        "equationDifficulty": {
+          "type": "string",
+          "enum": ["all", "easy", "medium", "hard"],
+          "description": "Chemical equation difficulty filter for equation_balance mode"
+        },
+        "countdownSeconds": {
+          "type": "number",
+          "description": "Seconds for synchronized start countdown (1..60)"
+        },
+        "questionDurationSeconds": {
+          "type": "number",
+          "description": "Seconds allowed per question (10..120)"
+        },
+        "speedChallenge": {
+          "type": "boolean",
+          "description": "When true, per-question timer decreases progressively as the quiz advances"
+        },
+        "speedMinDurationSeconds": {
+          "type": "number",
+          "description": "Minimum floor seconds per question when speedChallenge is enabled (5..115, <= questionDurationSeconds)"
+        },
+        "autoLaunchAtMs": {
+          "type": "number",
+          "description": "Optional epoch milliseconds timestamp for automatic competition launch (0 = manual)"
+        },
+        "syncBatchSize": {
+          "type": "number",
+          "description": "Participant answer sync batch size (1 = instant per question, 5 = batched for 500+ students)"
+        },
+        "questions": {
+          "type": "array",
+          "description": "Snapshot of selected quiz questions (1..200)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "countdownStartedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finishedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "sessionId",
+        "supervisorId",
+        "supervisorName",
+        "title",
+        "className",
+        "level",
+        "status",
+        "countdownSeconds",
+        "questionDurationSeconds",
+        "questions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SessionParticipant": {
+      "title": "SessionParticipant",
+      "description": "A Google-authenticated student participating in a live QR quiz session.",
+      "type": "object",
+      "properties": {
+        "participantId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Authenticated Firebase UID matching participantId"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200,
+          "description": "Verified Google account email visible only to the session supervisor"
+        },
+        "sessionId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["male", "female"],
+          "description": "Student gender chosen on entry to tug_of_war rooms"
+        },
+        "teamId": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Assigned team identifier in teams mode"
+        },
+        "teamName": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Assigned team display name in teams mode"
+        },
+        "isBot": {
+          "type": "boolean",
+          "description": "True when this participant is an automated bot added by the supervisor to balance two-team arenas"
+        },
+        "livesLeft": {
+          "type": "number",
+          "description": "Remaining hearts (0..5) in survival mode"
+        },
+        "eliminated": {
+          "type": "boolean",
+          "description": "Whether student lost all hearts in survival mode"
+        },
+        "score": {
+          "type": "number"
+        },
+        "correctCount": {
+          "type": "number"
+        },
+        "answeredCount": {
+          "type": "number"
+        },
+        "currentIndex": {
+          "type": "number"
+        },
+        "totalTimeMs": {
+          "type": "number"
+        },
+        "finished": {
+          "type": "boolean"
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finishedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "participantId",
+        "uid",
+        "email",
+        "sessionId",
+        "fullName",
+        "className",
+        "score",
+        "correctCount",
+        "answeredCount",
+        "currentIndex",
+        "totalTimeMs",
+        "finished",
+        "joinedAt",
+        "updatedAt"
+      ]
+    },
+    "SessionLeaderboardSummary": {
+      "title": "SessionLeaderboardSummary",
+      "description": "Compact supervisor-published ranking summary for up to 600 concurrent participants in a single document.",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "totalCount": {
+          "type": "number",
+          "description": "Total joined students count (0..1000)"
+        },
+        "finishedCount": {
+          "type": "number",
+          "description": "Number of students who finished (0..1000)"
+        },
+        "rankings": {
+          "type": "array",
+          "description": "Compact sorted participant entries (max 600)"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["sessionId", "totalCount", "finishedCount", "rankings", "updatedAt"]
+    },
+    "OnlineExam": {
+      "title": "OnlineExam",
+      "description": "An online written exam with an uploaded PDF or Word document, structured exercise sections, and timed duration.",
+      "type": "object",
+      "properties": {
+        "examId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "supervisorId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "supervisorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "level": {
+          "type": "string",
+          "enum": ["1am", "2am", "3am", "4am"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "closed"]
+        },
+        "durationMinutes": {
+          "type": "number",
+          "description": "Exam duration in minutes (1..240)"
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "fileType": {
+          "type": "string",
+          "enum": ["pdf", "docx"]
+        },
+        "totalChunks": {
+          "type": "number",
+          "description": "Number of stored document chunks (1..25)"
+        },
+        "sections": {
+          "type": "array",
+          "description": "Ordered list of exercises and situations (1..15)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "examId",
+        "supervisorId",
+        "supervisorName",
+        "title",
+        "level",
+        "status",
+        "durationMinutes",
+        "fileName",
+        "fileType",
+        "totalChunks",
+        "sections",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OnlineExamChunk": {
+      "title": "OnlineExamChunk",
+      "description": "A bounded chunk of the uploaded PDF base64 or converted Word HTML for an online exam.",
+      "type": "object",
+      "properties": {
+        "examId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "chunkIndex": {
+          "type": "number",
+          "description": "Zero-based chunk index (0..24)"
+        },
+        "data": {
+          "type": "string",
+          "maxLength": 450000
+        }
+      },
+      "required": ["examId", "chunkIndex", "data"]
+    },
+    "OnlineExamSubmission": {
+      "title": "OnlineExamSubmission",
+      "description": "A student's electronic written submission for an online exam with rich answers per exercise and optional grading.",
+      "type": "object",
+      "properties": {
+        "submissionId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "examId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "answers": {
+          "type": "array",
+          "description": "Rich formatted answers per exercise section (1..15)"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["submitted"]
+        },
+        "autoSubmitted": {
+          "type": "boolean"
+        },
+        "timeSpentSeconds": {
+          "type": "number"
+        },
+        "hasPdf": {
+          "type": "boolean"
+        },
+        "pdfChunksCount": {
+          "type": "number"
+        },
+        "grade": {
+          "type": "number"
+        },
+        "maxGrade": {
+          "type": "number"
+        },
+        "teacherFeedback": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "submissionId",
+        "uid",
+        "email",
+        "examId",
+        "fullName",
+        "className",
+        "answers",
+        "status",
+        "autoSubmitted",
+        "timeSpentSeconds",
+        "hasPdf",
+        "pdfChunksCount",
+        "submittedAt",
+        "updatedAt"
+      ]
+    },
+    "OnlineExamPdfChunk": {
+      "title": "OnlineExamPdfChunk",
+      "description": "A bounded base64 chunk of the student-generated PDF copy for an online exam submission.",
+      "type": "object",
+      "properties": {
+        "examId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "submissionId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "chunkIndex": {
+          "type": "number"
+        },
+        "data": {
+          "type": "string",
+          "maxLength": 450000
+        }
+      },
+      "required": ["examId", "submissionId", "chunkIndex", "data"]
+    },
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "A Google-authenticated student profile storing grade level, class name, and gender for the lightweight Student App.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "level": {
+          "type": "string",
+          "enum": ["1am", "2am", "3am", "4am"]
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["male", "female"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "fullName", "level", "className", "gender", "createdAt", "updatedAt"]
+    },
+    "ChallengeInvite": {
+      "title": "ChallengeInvite",
+      "description": "PII-free live challenge room notification published by a supervisor so matching students receive instant join notifications.",
+      "type": "object",
+      "properties": {
+        "inviteId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "sessionId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "supervisorId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "supervisorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "level": {
+          "type": "string",
+          "enum": ["1am", "2am", "3am", "4am"]
+        },
+        "gameMode": {
+          "type": "string",
+          "enum": [
+            "classic",
+            "teams",
+            "class_battle",
+            "survival",
+            "tug_of_war",
+            "rocket_race",
+            "balance_scale",
+            "rowing_race",
+            "tower_builder",
+            "circuit_rush",
+            "mountain_climb",
+            "penalty_shootout",
+            "pass_torch",
+            "millionaire",
+            "surprise_wheel",
+            "equation_balance",
+            "knockout_wheel"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["waiting", "countdown", "active", "finished"]
+        },
+        "pingNonce": {
+          "type": "number",
+          "description": "Optional counter incremented when supervisor re-sends a notification ping (0..1000)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "inviteId",
+        "sessionId",
+        "supervisorId",
+        "supervisorName",
+        "title",
+        "className",
+        "level",
+        "gameMode",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudentSuggestion": {
+      "title": "StudentSuggestion",
+      "description": "Feedback or challenge improvement idea submitted by a Google-authenticated student.",
+      "type": "object",
+      "properties": {
+        "suggestionId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 4,
+          "maxLength": 128
+        },
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "level": {
+          "type": "string",
+          "enum": ["1am", "2am", "3am", "4am"]
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["male", "female"]
+        },
+        "category": {
+          "type": "string",
+          "enum": ["new_challenge", "app_improvement", "questions", "bug"]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 600
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewed", "implemented"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "suggestionId",
+        "uid",
+        "email",
+        "fullName",
+        "level",
+        "className",
+        "gender",
+        "category",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudentPushSubscription": {
+      "title": "StudentPushSubscription",
+      "description": "Web Push browser/PWA subscription endpoint for delivering OS notifications to a student phone even when the app is closed.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "level": {
+          "type": "string",
+          "enum": ["1am", "2am", "3am", "4am"]
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "endpoint": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 1200
+        },
+        "p256dh": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 300
+        },
+        "auth": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 150
+        },
+        "userAgent": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "level", "className", "endpoint", "p256dh", "auth", "updatedAt"]
+    },
+    "AppPushConfig": {
+      "title": "AppPushConfig",
+      "description": "Shared VAPID Web Push public key configuration (/appPushConfig/public readable by verified users; /appPushConfig/private locked down on Firestore, private key lives only on Express server).",
+      "type": "object",
+      "properties": {
+        "publicKey": {
+          "type": "string",
+          "minLength": 60,
+          "maxLength": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["publicKey", "updatedAt"]
+    },
+    "KnockoutTournament": {
+      "title": "KnockoutTournament",
+      "description": "Supervisor-authoritative live spinning-wheel knockout tournament state stored at liveSessions/{sessionId}/summary/tournament.",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "phase": {
+          "type": "string",
+          "enum": ["draw", "matchups", "dueling", "round_results", "coronation"]
+        },
+        "drawStage": {
+          "type": "string",
+          "enum": ["players", "bracket_pairs"],
+          "description": "Round 1 wheel stage: players (drawing Round 1 opponents) or bracket_pairs (drawing which Round 1 group winners meet in the next round)"
+        },
+        "roundNumber": {
+          "type": "number",
+          "description": "Current knockout round number (1..20)"
+        },
+        "roundLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "questionsPerDuel": {
+          "type": "number",
+          "description": "Number of questions per head-to-head duel (2..10)"
+        },
+        "questionStartIndex": {
+          "type": "number"
+        },
+        "questionEndIndex": {
+          "type": "number"
+        },
+        "currentQuestionStep": {
+          "type": "number",
+          "description": "Synchronized 0-based duel question index currently shown to all competitors simultaneously (0..20)"
+        },
+        "questionOpenedAtMs": {
+          "type": "number",
+          "description": "Epoch millisecond timestamp when the current synchronized duel question opened"
+        },
+        "pool": {
+          "type": "array",
+          "description": "Remaining contestants or Round 1 group tokens on the spinning wheel for the current draw (max 200)"
+        },
+        "pendingFirst": {
+          "type": "object",
+          "description": "First randomly selected contestant or group token awaiting automatic second spin opponent"
+        },
+        "spinNonce": {
+          "type": "number"
+        },
+        "spinTargetUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "spinSlot": {
+          "type": "number"
+        },
+        "matches": {
+          "type": "array",
+          "description": "Current round head-to-head matchups and live duel scores (max 120)"
+        },
+        "bracketPairOrder": {
+          "type": "array",
+          "description": "Ordered list of Round 1 matchIds drawn by the Stage 2 wheel defining permanent bracket pairings across all subsequent rounds (max 120)"
+        },
+        "roundsHistory": {
+          "type": "array",
+          "description": "Completed previous rounds for bracket progression display (max 15)"
+        },
+        "champion": {
+          "type": "object",
+          "description": "1st place champion player awarded golden cup and gold star"
+        },
+        "runnerUp": {
+          "type": "object",
+          "description": "2nd place runner-up player awarded silver cup and silver star"
+        },
+        "roundStartedAtMs": {
+          "type": "number"
+        },
+        "awardsGranted": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "sessionId",
+        "phase",
+        "roundNumber",
+        "roundLabel",
+        "questionsPerDuel",
+        "questionStartIndex",
+        "questionEndIndex",
+        "pool",
+        "spinNonce",
+        "matches",
+        "roundsHistory",
+        "updatedAt"
+      ]
+    },
+    "StudentAchievement": {
+      "title": "StudentAchievement",
+      "description": "PII-free persistent tournament achievement badges (golden star & champion cup for 1st place, silver star & silver cup for 2nd place) displayed next to a student's name.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "goldStars": {
+          "type": "number",
+          "description": "Total 1st place champion gold stars earned (0..500)"
+        },
+        "goldCups": {
+          "type": "number",
+          "description": "Total 1st place golden champion cups earned (0..500)"
+        },
+        "silverStars": {
+          "type": "number",
+          "description": "Total 2nd place runner-up silver stars earned (0..500)"
+        },
+        "silverCups": {
+          "type": "number",
+          "description": "Total 2nd place silver cups earned (0..500)"
+        },
+        "lastSessionId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "lastTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "lastAwardType": {
+          "type": "string",
+          "enum": ["champion", "runner_up"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "goldStars",
+        "goldCups",
+        "silverStars",
+        "silverCups",
+        "lastSessionId",
+        "lastTitle",
+        "lastAwardType",
+        "updatedAt"
+      ]
+    },
+    "StudentMessage": {
+      "title": "StudentMessage",
+      "description": "Supervisor direct message to a specific student or broadcast message/notification to all students or a grade level.",
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "pattern": "^msg_[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "senderId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "recipientType": {
+          "type": "string",
+          "enum": ["direct", "broadcast"]
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["message", "notification"]
+        },
+        "targetUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "targetName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "targetLevel": {
+          "type": "string",
+          "enum": ["all", "1am", "2am", "3am", "4am", "direct"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "messageId",
+        "senderId",
+        "senderName",
+        "recipientType",
+        "kind",
+        "targetUid",
+        "targetLevel",
+        "title",
+        "body",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudentPoll": {
+      "title": "StudentPoll",
+      "description": "Topic poll created by the supervisor for students to vote on.",
+      "type": "object",
+      "properties": {
+        "pollId": {
+          "type": "string",
+          "pattern": "^poll_[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "creatorId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "creatorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "targetLevel": {
+          "type": "string",
+          "enum": ["all", "1am", "2am", "3am", "4am"]
+        },
+        "options": {
+          "type": "array",
+          "description": "Poll voting options (2..6 strings)"
+        },
+        "optionCounts": {
+          "type": "array",
+          "description": "Aggregate vote tallies per option index updated transactionally"
+        },
+        "totalVotes": {
+          "type": "number",
+          "description": "Aggregate vote total on this poll"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "closed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "pollId",
+        "creatorId",
+        "creatorName",
+        "title",
+        "targetLevel",
+        "options",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudentPollVote": {
+      "title": "StudentPollVote",
+      "description": "Single vote cast by a verified student on a supervisor poll.",
+      "type": "object",
+      "properties": {
+        "pollId": {
+          "type": "string",
+          "pattern": "^poll_[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "level": {
+          "type": "string",
+          "enum": ["1am", "2am", "3am", "4am"]
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "optionIndex": {
+          "type": "number"
+        },
+        "votedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "pollId",
+        "uid",
+        "fullName",
+        "level",
+        "className",
+        "optionIndex",
+        "votedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/onlineExams/{examId}/attempts/{userId}": {
+      "schema": { "$ref": "#/entities/OnlineExamAttempt" },
+      "description": "Immutable server-timestamped start record of a student's exam attempt; submissions are accepted only within duration + 180s grace of startedAt."
+    },
+    "/approvedTeachers/{teacherUid}": {
+      "schema": { "$ref": "#/entities/ApprovedTeacher" },
+      "description": "Admin-managed allowlist of approved teachers permitted to host sessions, online exams, and student broadcasts."
+    },
+    "/users/{userId}/classes/{classId}": {
+      "schema": { "$ref": "#/entities/UserClassGroup" },
+      "description": "Supervisor's saved middle school classes and student rosters."
+    },
+    "/users/{userId}/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/UserQuestion" },
+      "description": "Supervisor's saved question bank entries."
+    },
+    "/liveSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/LiveSession" },
+      "description": "Live synchronized QR quiz sessions hosted by a supervisor."
+    },
+    "/liveSessions/{sessionId}/participants/{participantId}": {
+      "schema": { "$ref": "#/entities/SessionParticipant" },
+      "description": "Students joined to a live quiz session with real-time progress and score."
+    },
+    "/liveSessions/{sessionId}/summary/{summaryId}": {
+      "schema": { "$ref": "#/entities/SessionLeaderboardSummary" },
+      "description": "Compact leaderboard summary ('leaderboard') and knockout tournament state ('tournament') updated by the supervisor."
+    },
+    "/studentAchievements/{userId}": {
+      "schema": { "$ref": "#/entities/StudentAchievement" },
+      "description": "PII-free student tournament achievement badges (gold/silver stars and cups) displayed next to student names."
+    },
+    "/onlineExams/{examId}": {
+      "schema": { "$ref": "#/entities/OnlineExam" },
+      "description": "Online written exams with PDF/Word documents and structured exercise answer areas."
+    },
+    "/onlineExams/{examId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/OnlineExamChunk" },
+      "description": "Chunked payload of the exam's uploaded PDF or Word document."
+    },
+    "/onlineExams/{examId}/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/OnlineExamSubmission" },
+      "description": "Student electronic answer sheets submitted for an online exam."
+    },
+    "/onlineExams/{examId}/submissions/{submissionId}/pdfChunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/OnlineExamPdfChunk" },
+      "description": "Chunked PDF binary copies generated and sent by students upon exam submission."
+    },
+    "/studentProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Private Google-authenticated student profile (grade level, class name, gender)."
+    },
+    "/challengeInvites/{inviteId}": {
+      "schema": { "$ref": "#/entities/ChallengeInvite" },
+      "description": "Live challenge room notifications visible to verified students for instant room entry."
+    },
+    "/studentSuggestions/{suggestionId}": {
+      "schema": { "$ref": "#/entities/StudentSuggestion" },
+      "description": "Student feedback and suggestions for improving the app and challenges."
+    },
+    "/studentPushSubscriptions/{userId}": {
+      "schema": { "$ref": "#/entities/StudentPushSubscription" },
+      "description": "Per-student Web Push subscription endpoint for background/closed-app phone notifications."
+    },
+    "/appPushConfig/{configId}": {
+      "schema": { "$ref": "#/entities/AppPushConfig" },
+      "description": "Web Push VAPID configuration ('public' readable by verified users, 'private' denied to all clients)."
+    },
+    "/studentMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/StudentMessage" },
+      "description": "Direct messages and broadcast messages/notifications sent by the supervisor to students."
+    },
+    "/studentPolls/{pollId}": {
+      "schema": { "$ref": "#/entities/StudentPoll" },
+      "description": "Supervisor polls open for student voting across all students or specific levels."
+    },
+    "/studentPolls/{pollId}/votes/{userId}": {
+      "schema": { "$ref": "#/entities/StudentPollVote" },
+      "description": "Individual student votes cast on a specific poll (one document per student UID)."
+    }
+  }
+}

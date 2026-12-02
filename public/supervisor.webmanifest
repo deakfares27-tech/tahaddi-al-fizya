@@ -1,0 +1,33 @@
+{
+  "id": "/?mode=teacher",
+  "name": "تطبيق المشرف — استجوابي المفيد",
+  "short_name": "تطبيق المشرف",
+  "description": "لوحة الأستاذ المشرف لإدارة الأقسام، إطلاق غرف التحديات المباشرة والاختبارات، واستلام اقتراحات التلاميذ.",
+  "theme_color": "#3949AB",
+  "background_color": "#F3F6FC",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "start_url": "/?mode=teacher",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/supervisor-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/supervisor-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/supervisor-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "name": "istijwabi-al-mufid",
+  "private": true,
+  "version": "1.0.0",
+  "description": "تطبيق المشرف — استجوابي المفيد",
+  "author": "Fares",
+  "main": "desktop/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "build": "vite build",
+    "build:desktop-server": "esbuild server.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-server/server.mjs",
+    "desktop:build": "npm run build && npm run build:desktop-server && electron-builder --win --x64",
+    "desktop:build:dir": "npm run build && npm run build:desktop-server && electron-builder --win --x64 --dir",
+    "start": "tsx server.ts",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test firestore.rules.test.ts tests/phase2-reliability.test.ts",
+    "lint:rules": "eslint firestore.rules DRAFT_firestore.rules",
+    "cap:sync": "npm run build && npx cap sync android",
+    "ios:sync": "npm run build && npx cap sync ios",
+    "desktop:supervisor": "electron desktop/main.cjs",
+    "android:apk": "npm run build && npx cap sync android && cmd /c \"cd android && java -Dorg.gradle.appname=gradlew -jar gradle\\wrapper\\gradle-wrapper.jar :app:assembleDebug\""
+  },
+  "build": {
+    "appId": "dz.fares.istijwabi.supervisor",
+    "productName": "Istijwabi-Supervisor",
+    "asar": false,
+    "compression": "normal",
+    "directories": {
+      "output": "release-windows"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-server/**/*",
+      "desktop/**/*",
+      "firebase-applet-config.json",
+      "package.json",
+      "!**/*.map",
+      "!desktop/Create-Supervisor-Desktop-Shortcut.ps1",
+      "!desktop/Start-Supervisor-Windows.bat",
+      "!desktop/README-WINDOWS.md",
+      "!android/**",
+      "!ios/**",
+      "!firebase-service-account.json",
+      "!quiz-bat-service-account.json",
+      "!**/*service-account*.json",
+      "!.env*",
+      "!.vapid-keys.json",
+      "!.answer-seal.secret",
+      "!uploads/**",
+      "!release-windows/**"
+    ],
+    "win": {
+      "icon": "desktop/icon.ico",
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "portable": {
+      "artifactName": "Istijwabi-Supervisor-Portable.exe"
+    },
+    "nsis": {
+      "artifactName": "Istijwabi-Supervisor-Setup-${version}.exe",
+      "shortcutName": "تطبيق المشرف - استجوابي المفيد",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "@capacitor-firebase/authentication": "^8.6.0",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.2",
+    "@capacitor/local-notifications": "^8.3.1",
+    "@capacitor/push-notifications": "^8.1.3",
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "@google/genai": "^3.4.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/express": "^5.0.6",
+    "@types/web-push": "^3.6.4",
+    "eslint": "^10.15.0",
+    "express": "^5.3.0",
+    "firebase": "^13.4.0",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^0.563.0",
+    "mammoth": "^1.13.0",
+    "pdfjs-dist": "^6.5.438",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "web-push": "^4.0.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/cli": "^8.6.2",
+    "@capacitor/ios": "^8.6.2",
+    "@types/node": "^22.14.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}

@@ -1,0 +1,14 @@
+node_modules
+dist
+.git
+.env*
+!.env.example
+*service-account*.json
+.vapid-keys.json
+.answer-seal.secret
+*.log
+tests
+firestore.rules.test.ts
+DRAFT_firestore.rules
+walkthrough.md
+security_spec.md

@@ -1,0 +1,564 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --md-sys-color-primary: #3949AB;
+  --md-sys-color-on-primary: #FFFFFF;
+  --md-sys-color-primary-container: #E8EAF6;
+  --md-sys-color-on-primary-container: #1A237E;
+  --md-sys-color-secondary: #00695C;
+  --md-sys-color-secondary-container: #E0F2F1;
+  --md-sys-color-on-secondary-container: #004D40;
+  --md-sys-color-tertiary: #E65100;
+  --md-sys-color-tertiary-container: #FFF3E0;
+  --md-sys-color-surface: #FFFFFF;
+  --md-sys-color-surface-container-low: #F8FAFD;
+  --md-sys-color-surface-container: #EEF2FA;
+  --md-sys-color-surface-container-high: #E5EBF5;
+  --md-sys-color-background: #F3F6FC;
+  --md-sys-color-on-surface: #1F1F1F;
+  --md-sys-color-on-surface-variant: #444746;
+  --md-sys-color-outline: #747775;
+  --md-sys-color-outline-variant: #E0E2EC;
+}
+
+.dark {
+  color-scheme: dark;
+  --md-sys-color-primary: #8FA4FF;
+  --md-sys-color-on-primary: #0F1A4D;
+  --md-sys-color-primary-container: #252E52;
+  --md-sys-color-on-primary-container: #DCE2FF;
+  --md-sys-color-secondary: #4FD8B9;
+  --md-sys-color-secondary-container: #0F2E24;
+  --md-sys-color-on-secondary-container: #A7F3D0;
+  --md-sys-color-tertiary: #FFB77C;
+  --md-sys-color-tertiary-container: #332412;
+  --md-sys-color-surface: #171D29;
+  --md-sys-color-surface-container-low: #131924;
+  --md-sys-color-surface-container: #1E2534;
+  --md-sys-color-surface-container-high: #252E40;
+  --md-sys-color-background: #0F141D;
+  --md-sys-color-on-surface: #E6EAF2;
+  --md-sys-color-on-surface-variant: #B6C0D2;
+  --md-sys-color-outline: #8F99AD;
+  --md-sys-color-outline-variant: #2C3548;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    min-height: 100%;
+  }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--md-sys-color-background);
+    color: var(--md-sys-color-on-surface);
+  }
+}
+
+/* Material Design 3 Elevation Levels */
+.md-elevation-1 {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 1px 3px 1px rgba(60, 64, 67, 0.05);
+}
+
+.md-elevation-2 {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 2px 6px 2px rgba(60, 64, 67, 0.08);
+}
+
+.md-elevation-3 {
+  box-shadow: 0 4px 8px 3px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+
+.dark .md-elevation-1 {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.dark .md-elevation-2 {
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.52), 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.dark .md-elevation-3 {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.62), 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Material Design Ripple / State Layer Micro-Interaction */
+.md-ripple {
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.md-ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, currentColor 1%, transparent 1%) center / 15000%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.25s ease;
+}
+
+.md-ripple:active::after {
+  opacity: 0.14;
+  transition: 0s;
+}
+
+/* M3 Refined Scrollbar */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: #EEF2FA;
+  border-radius: 9999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #C4C7D4;
+  border-radius: 9999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #8E91A3;
+}
+
+.dark .custom-scroll::-webkit-scrollbar-track {
+  background: #131924;
+}
+
+.dark .custom-scroll::-webkit-scrollbar-thumb {
+  background: #334057;
+}
+
+.dark .custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #4B5B78;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-success {
+  0% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-pop-success {
+  animation: pop-success 0.35s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+/* ============================================================
+   Interactive Challenge Motion FX (Compositor-Only Transforms)
+   ============================================================ */
+
+@keyframes tug-heave-right {
+  0%, 100% {
+    transform: rotate(0deg) translateX(0px);
+  }
+  50% {
+    transform: rotate(4.5deg) translateX(3px);
+  }
+}
+
+@keyframes tug-heave-left {
+  0%, 100% {
+    transform: rotate(0deg) translateX(0px);
+  }
+  50% {
+    transform: rotate(-4.5deg) translateX(-3px);
+  }
+}
+
+@keyframes tug-surge-right {
+  0% {
+    transform: rotate(0deg) translateX(0px);
+  }
+  35% {
+    transform: rotate(12deg) translateX(9px);
+  }
+  70% {
+    transform: rotate(6deg) translateX(4px);
+  }
+  100% {
+    transform: rotate(0deg) translateX(0px);
+  }
+}
+
+@keyframes tug-surge-left {
+  0% {
+    transform: rotate(0deg) translateX(0px);
+  }
+  35% {
+    transform: rotate(-12deg) translateX(-9px);
+  }
+  70% {
+    transform: rotate(-6deg) translateX(-4px);
+  }
+  100% {
+    transform: rotate(0deg) translateX(0px);
+  }
+}
+
+@keyframes tug-arena-shake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-4px, 1px, 0);
+  }
+  40% {
+    transform: translate3d(4px, -1px, 0);
+  }
+  60% {
+    transform: translate3d(-3px, 0, 0);
+  }
+  80% {
+    transform: translate3d(2px, 0, 0);
+  }
+}
+
+@keyframes tug-dust-puff {
+  0% {
+    opacity: 0.85;
+    transform: translate3d(0, 0, 0) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(1.6);
+  }
+}
+
+@keyframes tug-callout-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.82);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0) scale(1.06);
+  }
+  75% {
+    opacity: 1;
+    transform: translate3d(0, -14px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -24px, 0) scale(0.96);
+  }
+}
+
+@keyframes tug-flag-wave {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes tug-celebrate-hop {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes torch-flame-outer {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1) skewX(-2deg);
+  }
+  33% {
+    transform: scaleX(0.94) scaleY(1.08) skewX(3deg);
+  }
+  66% {
+    transform: scaleX(1.06) scaleY(0.96) skewX(-3deg);
+  }
+}
+
+@keyframes torch-flame-inner {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1) translateY(0px);
+  }
+  50% {
+    transform: scaleX(0.9) scaleY(1.12) translateY(-2px);
+  }
+}
+
+@keyframes torch-ember-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.5);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--ember-x, 8px), -34px, 0) scale(0.2);
+  }
+}
+
+@keyframes torch-heat-pulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.86);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+}
+
+@keyframes torch-pass-swoosh {
+  0% {
+    opacity: 0;
+    transform: translate3d(28px, 6px, 0) scale(0.75) rotate(-14deg);
+  }
+  45% {
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) scale(1.12) rotate(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes torch-penalty-shake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  18% {
+    transform: translate3d(-6px, 0, 0) rotate(-6deg);
+  }
+  36% {
+    transform: translate3d(6px, 0, 0) rotate(6deg);
+  }
+  54% {
+    transform: translate3d(-5px, 0, 0) rotate(-4deg);
+  }
+  72% {
+    transform: translate3d(4px, 0, 0) rotate(3deg);
+  }
+}
+
+@keyframes torch-smoke-rise {
+  0% {
+    opacity: 0.7;
+    transform: translate3d(0, 0, 0) scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(8px, -28px, 0) scale(1.7);
+  }
+}
+
+.tug-heave-right {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: tug-heave-right 1.45s ease-in-out infinite;
+}
+
+.tug-heave-left {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: tug-heave-left 1.45s ease-in-out infinite;
+}
+
+.tug-surge-right {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: tug-surge-right 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tug-surge-left {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: tug-surge-left 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tug-celebrate {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: tug-celebrate-hop 0.65s ease-in-out infinite;
+}
+
+.tug-arena-shake {
+  animation: tug-arena-shake 0.38s ease-out;
+}
+
+.tug-dust-puff {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tug-dust-puff 0.65s ease-out forwards;
+}
+
+.tug-callout-rise {
+  animation: tug-callout-rise 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.tug-flag-wave {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: tug-flag-wave 1.6s ease-in-out infinite;
+}
+
+.torch-flame-outer-calm {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: torch-flame-outer 1.1s ease-in-out infinite;
+}
+
+.torch-flame-outer-warm {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: torch-flame-outer 0.62s ease-in-out infinite;
+}
+
+.torch-flame-outer-critical {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: torch-flame-outer 0.34s ease-in-out infinite;
+}
+
+.torch-flame-inner-calm {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: torch-flame-inner 0.9s ease-in-out infinite;
+}
+
+.torch-flame-inner-warm {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: torch-flame-inner 0.5s ease-in-out infinite;
+}
+
+.torch-flame-inner-critical {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: torch-flame-inner 0.28s ease-in-out infinite;
+}
+
+.torch-ember {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: torch-ember-rise 1.3s ease-out infinite;
+}
+
+.torch-heat-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: torch-heat-pulse 1.4s ease-out infinite;
+}
+
+.torch-pass-swoosh {
+  animation: torch-pass-swoosh 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.torch-penalty-shake {
+  animation: torch-penalty-shake 0.45s ease-out;
+}
+
+.torch-smoke {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: torch-smoke-rise 1.8s ease-out infinite;
+}
+
+@keyframes urgency-glow-warning {
+  0%, 100% {
+    opacity: 0.62;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.015);
+  }
+}
+
+@keyframes urgency-glow-critical {
+  0%, 100% {
+    opacity: 0.68;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.025);
+  }
+}
+
+@keyframes urgency-glow-final {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.urgency-glow-warning {
+  will-change: opacity, transform;
+  animation: urgency-glow-warning 1.65s ease-in-out infinite;
+}
+
+.urgency-glow-critical {
+  will-change: opacity, transform;
+  animation: urgency-glow-critical 0.92s ease-in-out infinite;
+}
+
+.urgency-glow-final {
+  will-change: opacity, transform;
+  animation: urgency-glow-final 0.56s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tug-heave-right,
+  .tug-heave-left,
+  .tug-surge-right,
+  .tug-surge-left,
+  .tug-celebrate,
+  .tug-arena-shake,
+  .tug-dust-puff,
+  .tug-flag-wave,
+  .torch-flame-outer-calm,
+  .torch-flame-outer-warm,
+  .torch-flame-outer-critical,
+  .torch-flame-inner-calm,
+  .torch-flame-inner-warm,
+  .torch-flame-inner-critical,
+  .torch-ember,
+  .torch-heat-ring,
+  .torch-pass-swoosh,
+  .torch-penalty-shake,
+  .torch-smoke,
+  .urgency-glow-warning,
+  .urgency-glow-critical,
+  .urgency-glow-final {
+    animation: none !important;
+  }
+}

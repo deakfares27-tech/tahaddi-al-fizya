@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0F766E" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="تحدي الفيزياء" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <title>استجوابي المفيد</title>
+    <meta name="description" content="تطبيق تفاعلي لإدارة الأسئلة الصفية والمسابقات للطلاب مع استيراد القوائم وميزات الذكاء الاصطناعي" />
+    <meta property="og:title" content="استجوابي المفيد" />
+    <meta property="og:description" content="تطبيق تفاعلي لإدارة الأسئلة الصفية والمسابقات للطلاب مع استيراد القوائم وميزات الذكاء الاصطناعي" />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('app_theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved === 'dark' || (saved !== 'light' && prefersDark);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#0F141D');
+          }
+        } catch (e) {}
+        if (typeof Promise !== 'undefined' && typeof Promise.withResolvers !== 'function') {
+          Promise.withResolvers = function () {
+            var resolve, reject;
+            var promise = new Promise(function (res, rej) {
+              resolve = res;
+              reject = rej;
+            });
+            return { promise: promise, resolve: resolve, reject: reject };
+          };
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F3F6FC] dark:bg-[#0F141D] text-[#1F1F1F] dark:text-[#E6EAF2] antialiased selection:bg-[#3949AB]/15 dark:selection:bg-[#8FA4FF]/25 selection:text-[#1A237E] dark:selection:text-[#DCE2FF] transition-colors duration-200">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

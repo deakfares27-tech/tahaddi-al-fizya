@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "385737750823",
+    "firebase_url": "https://quiz-bat-default-rtdb.firebaseio.com",
+    "project_id": "quiz-bat",
+    "storage_bucket": "quiz-bat.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:385737750823:android:dbbfd81c033ac891401102",
+        "android_client_info": {
+          "package_name": "dz.fares.istijwabi.student"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "385737750823-ab54p5errjliglqrs1irika2c8jev6b6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "dz.fares.istijwabi.student",
+            "certificate_hash": "393e126a60f8efa5bf2ca8b4b0f5c8dd15cc85dc"
+          }
+        },
+        {
+          "client_id": "385737750823-hfag0gtcu48v57ujnb739u289maq8tkk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAEPpxPxL0nqjKEv82J5HWzHMZlDs10jyE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "385737750823-hfag0gtcu48v57ujnb739u289maq8tkk.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

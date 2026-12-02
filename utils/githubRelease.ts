@@ -24,7 +24,7 @@ export interface PublicAppReleaseConfigDoc {
   updatedAt?: unknown;
 }
 
-export const DEFAULT_GITHUB_RELEASES_REPO = '';
+export const DEFAULT_GITHUB_RELEASES_REPO = 'faresphysique27-oss/tahaddi-al-fizya';
 
 /**
  * Normalizes inputs like:
